@@ -1,0 +1,28 @@
+resources:
+  jobs:
+    orders_job:
+      name: orders_job
+      tasks:
+        - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ../../src/orders_bronze.ipynb
+            base_parameters:
+              environment_name: ${var.environment_name}
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: silver_cleaning
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ../../src/orders_silver.ipynb
+            base_parameters:
+              environment_name: ${var.environment_name}
+            source: WORKSPACE
+          environment_key: Default
+      queue:
+        enabled: true
+      environments:
+        - environment_key: Default
+          spec:
+            environment_version: "4"
+      performance_target: PERFORMANCE_OPTIMIZED

@@ -1,0 +1,12 @@
+resources:
+  pipelines:
+    pipeline_sales_pipeliness:
+      name: sales_pipeliness
+      libraries:
+        - glob:
+            include: ../../src/sales_pipeliness_new/transformations/**
+      schema: default
+      photon: true
+      catalog: my_dbrick_ws
+      serverless: true
+      root_path: ../../src/sales_pipeliness_new
